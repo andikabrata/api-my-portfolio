@@ -1,0 +1,109 @@
+# My Portfolio API (Express + MySQL)
+
+Express API server serving portfolio data with MySQL database integration.
+
+## Endpoints
+
+- GET `/api/profile` - Get profile information
+- GET `/api/skills` - Get all skills
+- GET `/api/experiences` - Get work experiences
+- GET `/api/projects` - Get projects
+- GET `/api/categories` - Get categories
+
+## Local Development
+
+### Prerequisites
+
+- Node.js 18.x or higher
+- MySQL database
+
+### Setup
+
+1. Clone the repository
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Create a `.env` file (reference `.env.example`):
+
+```bash
+cp .env.example .env
+```
+
+4. Update `.env` with your database credentials:
+
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=my_portofolio
+CMS_BASE_URL=http://localhost:8080/my_portfolio/cms
+PORT=3001
+```
+
+5. Start the server:
+
+```bash
+npm start
+```
+
+The server will run on `http://localhost:3001`
+
+## Railway Deployment
+
+### Prerequisites
+
+- Railway account (https://railway.app)
+- Git repository
+- MySQL database (can use Railway's MySQL plugin or external database)
+
+### Deployment Steps
+
+1. **Push to GitHub**
+
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/yourusername/api-my-portfolio.git
+   git push -u origin main
+   ```
+
+2. **Connect to Railway**
+   - Log in to Railway dashboard
+   - Click "New Project"
+   - Select "Deploy from GitHub"
+   - Connect your GitHub account and select this repository
+
+3. **Add Environment Variables**
+   - In Railway project settings, add these variables:
+     - `DB_HOST` - Your MySQL host
+     - `DB_USER` - Database username
+     - `DB_PASSWORD` - Database password
+     - `DB_NAME` - Database name (e.g., `my_portofolio`)
+     - `CMS_BASE_URL` - Your CMS base URL
+     - `NODE_ENV` - Set to `production`
+
+4. **Add MySQL Database (Optional)**
+   - If using Railway's MySQL plugin:
+     - Click "Add" in Railway dashboard
+     - Select "MySQL"
+     - Railway will automatically add `DB_*` environment variables
+
+5. **Deploy**
+   - Railway will automatically detect the Procfile and start the application
+   - Your API will be available at: `https://api-my-portfolio-<random>.railway.app`
+
+### Important Notes
+
+- The `PORT` environment variable is set by Railway (default: 3001)
+- Database connection must be from external or Railway's MySQL plugin
+- Ensure all required environment variables are set before deployment
+- Check Railway logs for any deployment errors
+
+## Environment Variables
+
+See `.env.example` for all available configuration options.

@@ -1,0 +1,22 @@
+{
+  "name": "my_portfolio_api",
+  "version": "1.0.0",
+  "description": "Express API serving portfolio data (mock) per PRD",
+  "main": "index.js",
+  "engines": {
+    "node": "18.x",
+    "npm": "9.x"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mysql2": "^3.22.4"
+  }
+}

@@ -4,11 +4,20 @@ Express API server serving portfolio data with MySQL database integration.
 
 ## Endpoints
 
-- GET `/api/profile` - Get profile information
-- GET `/api/skills` - Get all skills
-- GET `/api/experiences` - Get work experiences
-- GET `/api/projects` - Get projects
-- GET `/api/categories` - Get categories
+### Health Check
+
+- `GET /` - API health check and available endpoints list
+- `GET /health` - Detailed health check with database connection status
+
+### Portfolio Data
+
+- `GET /api/profile` - Get profile information
+- `GET /api/skills` - Get all skills
+- `GET /api/experiences` - Get work experiences
+- `GET /api/projects` - Get all projects
+- `GET /api/projects/:id` - Get specific project
+- `GET /api/categories` - Get skill categories
+- `GET /api/contact` - Get contact information
 
 ## Local Development
 
@@ -97,7 +106,47 @@ The server will run on `http://localhost:3001`
    - Railway will automatically detect the Procfile and start the application
    - Your API will be available at: `https://api-my-portfolio-<random>.railway.app`
 
-### Important Notes
+### Testing After Deployment
+
+1. **Check if server is running:**
+
+   ```
+   https://your-railway-url.railway.app/
+   ```
+
+2. **Check database connection:**
+
+   ```
+   https://your-railway-url.railway.app/health
+   ```
+
+3. **Access API endpoints:**
+   ```
+   https://your-railway-url.railway.app/api/profile
+   https://your-railway-url.railway.app/api/skills
+   https://your-railway-url.railway.app/api/experiences
+   https://your-railway-url.railway.app/api/projects
+   ```
+
+### Troubleshooting
+
+**Issue: "Cannot GET /profile"**
+
+- ✓ Endpoint has `/api/` prefix
+- ✓ Correct URL: `https://your-app.railway.app/api/profile`
+- ✗ Wrong URL: `https://your-app.railway.app/profile`
+
+**Issue: Database connection error (500 response)**
+
+- Verify `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` in Railway environment variables
+- Check if database server is accessible from Railway
+- Test with `/health` endpoint to see connection status
+
+**Issue: Build failed on Railway**
+
+- Ensure `package.json` is in the root directory
+- Check that all environment variables are set
+- Review Railway logs for detailed error messages
 
 - The `PORT` environment variable is set by Railway (default: 3001)
 - Database connection must be from external or Railway's MySQL plugin

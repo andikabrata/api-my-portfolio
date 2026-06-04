@@ -26,6 +26,45 @@ function wrapSuccess(payload, meta = {}) {
   return { status: 'success', code: 200, data: payload, meta: { image_path: imageBasePath, ...meta } };
 }
 
+// Health Check Endpoint
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ok',
+    message: 'Portfolio API is running',
+    endpoints: {
+      profile: '/api/profile',
+      skills: '/api/skills',
+      experiences: '/api/experiences',
+      projects: '/api/projects',
+      categories: '/api/categories',
+      contact: '/api/contact'
+    },
+    environment: process.env.NODE_ENV || 'development'
+  });
+});
+
+// Health Check with DB status
+app.get('/health', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    const [result] = await connection.query('SELECT 1');
+    connection.release();
+    
+    res.json({
+      status: 'healthy',
+      database: 'connected',
+      host: process.env.DB_HOST || 'localhost'
+    });
+  } catch (err) {
+    console.error('Health check error:', err.message);
+    res.status(503).json({
+      status: 'unhealthy',
+      database: 'disconnected',
+      error: err.message
+    });
+  }
+});
+
 app.get('/api/profile', async (req, res) => {
   try {
     const connection = await pool.getConnection();
@@ -203,9 +242,11 @@ app.get('/api/contact', async (req, res) => {
 
 app.get('/', (req, res) => res.send('Portfolio Mock API running'));
 
-const server = app.listen(PORT, () => {
-  console.log(`API running on http://localhost:${PORT}`);
-  console.log(`Database: my_portofolio`);
+const server = app.listen(PORT, '0.0.0.0', () => {
+  console.log(`✓ API running on port ${PORT}`);
+  console.log(`✓ Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`✓ Database host: ${process.env.DB_HOST || 'localhost'}`);
+  console.log(`✓ Database name: ${process.env.DB_NAME || 'my_portofolio'}`);
 });
 
 // Graceful shutdown

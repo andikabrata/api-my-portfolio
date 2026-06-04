@@ -11,27 +11,24 @@ Express API server serving portfolio data with MySQL database integration.
 
 ### Portfolio Data
 
-All endpoints are available with **both** paths:
+All endpoints use simplified paths **without** `/api/` prefix:
 
-- **With prefix:** `/api/{endpoint}`
-- **Without prefix:** `/{endpoint}` ✨
-
-| Endpoint       | Path (With `/api/`) | Path (Without `/api/`) |
-| -------------- | ------------------- | ---------------------- |
-| Profile        | `/api/profile`      | `/profile`             |
-| Skills         | `/api/skills`       | `/skills`              |
-| Experiences    | `/api/experiences`  | `/experiences`         |
-| Projects       | `/api/projects`     | `/projects`            |
-| Project Detail | `/api/projects/:id` | `/projects/:id`        |
-| Categories     | `/api/categories`   | `/categories`          |
-| Contact        | `/api/contact`      | `/contact`             |
+| Endpoint       | Path            |
+| -------------- | --------------- |
+| Profile        | `/profile`      |
+| Skills         | `/skills`       |
+| Experiences    | `/experiences`  |
+| Projects       | `/projects`     |
+| Project Detail | `/projects/:id` |
+| Categories     | `/categories`   |
+| Contact        | `/contact`      |
 
 **Examples:**
 
 ```
 https://api-my-portofolio.up.railway.app/profile
-https://api-my-portofolio.up.railway.app/api/profile
 https://api-my-portofolio.up.railway.app/skills
+https://api-my-portofolio.up.railway.app/experiences
 https://api-my-portofolio.up.railway.app/projects
 ```
 
@@ -138,9 +135,7 @@ The server will run on `http://localhost:3001`
 
 3. **Access API endpoints:**
    ```
-   # Both paths work ✅
    https://your-railway-url.railway.app/profile
-   https://your-railway-url.railway.app/api/profile
    https://your-railway-url.railway.app/skills
    https://your-railway-url.railway.app/experiences
    https://your-railway-url.railway.app/projects
@@ -152,9 +147,10 @@ The server will run on `http://localhost:3001`
 
 - ✅ Both paths now work:
   - `https://your-app.railway.app/profile`
-  - `https://your-app.railway.app/api/profile`
-
-**Issue: Database connection error (500 response)**
+  - Use simplified paths without `/api/`:
+  - `https://your-app.railway.app/profile`
+  - `https://your-app.railway.app/skills`
+  - `https://your-app.railway.app/projectsnse)\*\*
 
 - Verify `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` in Railway environment variables
 - Check if database server is accessible from Railway

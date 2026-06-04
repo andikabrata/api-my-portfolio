@@ -240,6 +240,147 @@ app.get('/api/contact', async (req, res) => {
   return res.json(wrapSuccess({ name, email }));
 }); */
 
+// ===== SIMPLIFIED ROUTES (without /api/ prefix) =====
+
+// GET /profile (alias for /api/profile)
+app.get('/profile', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    const [profiles] = await connection.query('SELECT id, full_name as name, title as role, bio, cv_url as cv_file_path, photo_url FROM profiles LIMIT 1');
+    connection.release();
+    
+    if (!profiles || profiles.length === 0) {
+      return res.status(404).json({ status: 'error', code: 404, message: 'Profile not found' });
+    }
+    
+    const profile = profiles[0];
+    profile.photo_url = profile.photo_url ?? null;
+    profile.cv_file_path = profile.cv_file_path ?? null;
+
+    res.json(wrapSuccess({ profile }));
+  } catch (err) {
+    console.error('Profile endpoint error:', err.message);
+    res.status(500).json({ status: 'error', code: 500, message: 'Database error' });
+  }
+});
+
+// GET /skills (alias for /api/skills)
+app.get('/skills', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    const [skills] = await connection.query(`
+      SELECT s.id, s.skill_name as name, c.name as category 
+      FROM skills s
+      LEFT JOIN categories c ON s.category_id = c.id
+      WHERE c.type = 'skill' OR c.type IS NULL
+      ORDER BY c.name, s.skill_name
+    `);
+    connection.release();
+    
+    res.json(wrapSuccess({ skills }));
+  } catch (err) {
+    console.error('Skills endpoint error:', err.message);
+    res.status(500).json({ status: 'error', code: 500, message: 'Database error' });
+  }
+});
+
+// GET /experiences (alias for /api/experiences)
+app.get('/experiences', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    const [experiences] = await connection.query(`
+      SELECT id, company_name as company, role, start_date, end_date, achievements 
+      FROM experiences
+      ORDER BY start_date DESC
+    `);
+    connection.release();
+    
+    res.json(wrapSuccess({ experiences }));
+  } catch (err) {
+    console.error('Experiences endpoint error:', err.message);
+    res.status(500).json({ status: 'error', code: 500, message: 'Database error' });
+  }
+});
+
+// GET /projects (alias for /api/projects)
+app.get('/projects', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    const [projects] = await connection.query(`
+      SELECT p.id, p.title, p.description, c.name as category, p.image_url as image, p.project_url as demo_url
+      FROM projects p
+      LEFT JOIN categories c ON p.category_id = c.id
+      WHERE c.type = 'project' OR c.type IS NULL
+      ORDER BY p.created_at DESC
+    `);
+    connection.release();
+    
+    res.json(wrapSuccess({ projects }));
+  } catch (err) {
+    console.error('Projects endpoint error:', err.message);
+    res.status(500).json({ status: 'error', code: 500, message: 'Database error' });
+  }
+});
+
+// GET /projects/:id (alias for /api/projects/:id)
+app.get('/projects/:id', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    const [projects] = await connection.query(`
+      SELECT p.id, p.title, p.description, c.name as category, p.image_url as image, p.project_url as demo_url
+      FROM projects p
+      LEFT JOIN categories c ON p.category_id = c.id
+      WHERE p.id = ?
+    `, [req.params.id]);
+    connection.release();
+    
+    if (!projects || projects.length === 0) {
+      return res.status(404).json({ status: 'error', code: 404, message: 'Project not found' });
+    }
+    
+    res.json(wrapSuccess({ project: projects[0] }));
+  } catch (err) {
+    console.error('Project detail endpoint error:', err.message);
+    res.status(500).json({ status: 'error', code: 500, message: 'Database error' });
+  }
+});
+
+// GET /categories (alias for /api/categories)
+app.get('/categories', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    const [categories] = await connection.query(`
+      SELECT DISTINCT name FROM categories 
+      WHERE type = 'skill'
+      ORDER BY name
+    `);
+    connection.release();
+    
+    const categoryNames = categories.map(c => c.name);
+    res.json(wrapSuccess({ categories: categoryNames }));
+  } catch (err) {
+    console.error('Categories endpoint error:', err.message);
+    res.status(500).json({ status: 'error', code: 500, message: 'Database error' });
+  }
+});
+
+// GET /contact (alias for /api/contact)
+app.get('/contact', async (req, res) => {
+  try {
+    const connection = await pool.getConnection();
+    const [contacts] = await connection.query(
+      'SELECT id, email, phone, instagram, linkedin, github FROM contacts LIMIT 1'
+    );
+    connection.release();
+
+    const contact = contacts && contacts.length ? contacts[0] : null;
+    res.json(wrapSuccess({ contact }));
+  } catch (err) {
+    console.error('Contact fetch endpoint error:', err.message);
+    res.status(500).json({ status: 'error', code: 500, message: 'Database error' });
+  }
+});
+
 app.get('/', (req, res) => res.send('Portfolio Mock API running'));
 
 const server = app.listen(PORT, '0.0.0.0', () => {

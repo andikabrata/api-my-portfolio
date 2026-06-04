@@ -11,13 +11,29 @@ Express API server serving portfolio data with MySQL database integration.
 
 ### Portfolio Data
 
-- `GET /api/profile` - Get profile information
-- `GET /api/skills` - Get all skills
-- `GET /api/experiences` - Get work experiences
-- `GET /api/projects` - Get all projects
-- `GET /api/projects/:id` - Get specific project
-- `GET /api/categories` - Get skill categories
-- `GET /api/contact` - Get contact information
+All endpoints are available with **both** paths:
+
+- **With prefix:** `/api/{endpoint}`
+- **Without prefix:** `/{endpoint}` ✨
+
+| Endpoint       | Path (With `/api/`) | Path (Without `/api/`) |
+| -------------- | ------------------- | ---------------------- |
+| Profile        | `/api/profile`      | `/profile`             |
+| Skills         | `/api/skills`       | `/skills`              |
+| Experiences    | `/api/experiences`  | `/experiences`         |
+| Projects       | `/api/projects`     | `/projects`            |
+| Project Detail | `/api/projects/:id` | `/projects/:id`        |
+| Categories     | `/api/categories`   | `/categories`          |
+| Contact        | `/api/contact`      | `/contact`             |
+
+**Examples:**
+
+```
+https://api-my-portofolio.up.railway.app/profile
+https://api-my-portofolio.up.railway.app/api/profile
+https://api-my-portofolio.up.railway.app/skills
+https://api-my-portofolio.up.railway.app/projects
+```
 
 ## Local Development
 
@@ -122,19 +138,21 @@ The server will run on `http://localhost:3001`
 
 3. **Access API endpoints:**
    ```
+   # Both paths work ✅
+   https://your-railway-url.railway.app/profile
    https://your-railway-url.railway.app/api/profile
-   https://your-railway-url.railway.app/api/skills
-   https://your-railway-url.railway.app/api/experiences
-   https://your-railway-url.railway.app/api/projects
+   https://your-railway-url.railway.app/skills
+   https://your-railway-url.railway.app/experiences
+   https://your-railway-url.railway.app/projects
    ```
 
 ### Troubleshooting
 
 **Issue: "Cannot GET /profile"**
 
-- ✓ Endpoint has `/api/` prefix
-- ✓ Correct URL: `https://your-app.railway.app/api/profile`
-- ✗ Wrong URL: `https://your-app.railway.app/profile`
+- ✅ Both paths now work:
+  - `https://your-app.railway.app/profile`
+  - `https://your-app.railway.app/api/profile`
 
 **Issue: Database connection error (500 response)**
 
@@ -147,6 +165,8 @@ The server will run on `http://localhost:3001`
 - Ensure `package.json` is in the root directory
 - Check that all environment variables are set
 - Review Railway logs for detailed error messages
+
+### Important Notes
 
 - The `PORT` environment variable is set by Railway (default: 3001)
 - Database connection must be from external or Railway's MySQL plugin
